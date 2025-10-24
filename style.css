@@ -1,0 +1,401 @@
+/* --- Variables Globales (Paleta de colores) --- */
+:root {
+    --color-primario: #6F4E37; /* Café */
+    --color-fondo: #F4F1EA;     /* Crema claro */
+    --color-acento: #D2B48C;    /* Beige/Canela */
+    --color-texto: #333333;
+    --color-blanco: #FFFFFF;
+    
+    /* REQUISITO: Fuentes */
+    --fuente-titulos: 'Merriweather', serif;
+    --fuente-texto: 'Lato', sans-serif;
+}
+
+/* --- Reseteo Básico y Modelo de Caja --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto; /* REQUISITO: Centrado */
+}
+
+.seccion {
+    padding: 60px 0; /* REQUISITO: Espacios (padding) */
+}
+
+/* CAMBIO: Se eliminó 'font-style: italic;' y se aumentó 'font-size' */
+.seccion-descripcion {
+    text-align: center;
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1.15rem; /* Un poco más grande */
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente-titulos);
+    color: var(--color-primario);
+    margin-bottom: 15px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+p {
+    margin-bottom: 10px; /* REQUISITO: Espacios (margin) */
+}
+
+a {
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- REQUISITO: Estilos Header y Nav --- */
+.header {
+    background-color: var(--color-blanco);
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--color-fondo);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    font-weight: bold;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: var(--color-acento);
+}
+
+/* --- Sección Hero --- */
+.hero {
+    /* REQUISITO: Propiedad background */
+    background-color: var(--color-primario);
+        
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img/banner.jpg');
+    background-size: cover;
+    background-position: center;
+    
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    /* Usamos flexbox para controlar la posición de los elementos internos */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra verticalmente el contenido */
+    align-items: center; /* Centra horizontalmente el contenido */
+    min-height: 500px; /* Asegura una altura mínima para que se noten los cambios */
+}
+
+.hero h2 {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 15px; /* Reducido para acercarlo al párrafo */
+}
+
+/* CAMBIO: Se aumentó 'margin-bottom' para bajar el botón */
+.hero p {
+    font-size: 1.25rem; /* Tamaño de texto un poco más grande */
+    margin-bottom: 150px; /* Más espacio debajo para bajar el botón */
+    margin-top: -10px; /* Subir un poco el párrafo */
+}
+
+/* Estilo genérico de botón */
+.btn {
+    display: inline-block;
+    background-color: var(--color-acento);
+    color: var(--color-primario);
+    padding: 12px 25px;
+    font-weight: bold;
+    border-radius: 5px;
+    /* CAMBIO: Añadida 'opacity' a la transición */
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+}
+
+/* CAMBIO: Estilos específicos para el botón del Hero */
+.hero .btn {
+    padding: 12px 18px; /* Más angosto (18px en vez de 20px) */
+    opacity: 0.5;       /* Semi-transparente */
+}
+
+/* Hover genérico (cambia color de fondo) */
+.btn:hover {
+    background-color: #dab27e;
+}
+
+/* CAMBIO: Hover específico del Hero (se vuelve opaco) */
+.hero .btn:hover {
+    opacity: 1; /* Totalmente visible */
+    /* También hereda el cambio de 'background-color' de .btn:hover */
+}
+
+
+/* --- REQUISITO: Sección Productos (Flexbox)  --- */
+.productos-flex-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos bajen en pantallas chicas */
+    justify-content: center;
+    gap: 30px;
+}
+
+.producto-card {
+    /* REQUISITO: Uso de 'class' para estilos */
+    background-color: var(--color-blanco);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Cada tarjeta tomará ~30% de ancho, permitiendo 3 por fila */
+    flex-basis: 300px;
+    flex-grow: 1;
+    max-width: 350px;
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.producto-card h3 {
+    padding: 20px 20px 0 20px;
+}
+
+.producto-card p {
+    padding: 0 20px;
+}
+
+.producto-card .precio {
+    display: block;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-primario);
+    text-align: right;
+}
+
+/* --- Sección Galería (Flexbox) --- */
+.galeria-flex-container {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 20px; /* Espacio entre imágenes */
+}
+
+.galeria-img-wrapper {
+    background-color: var(--color-blanco);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Base flexible, similar a las tarjetas de producto */
+    flex-basis: 300px;
+    flex-grow: 1;
+    max-width: 400px; /* Un poco más anchas para las fotos */
+}
+
+.galeria-img-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.galeria-img-wrapper img {
+    width: 100%;
+    height: 260px; /* Alto fijo para uniformidad en la galería */
+    object-fit: cover; /* Evita que la imagen se distorsione */
+    display: block; /* Elimina espacio extra debajo de la imagen */
+}
+
+
+/* --- REQUISITO: Formulario de Contacto --- */
+.formulario-contacto {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--color-blanco);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.form-grupo {
+    margin-bottom: 20px;
+}
+
+.form-grupo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--color-primario);
+}
+
+.form-grupo input,
+.form-grupo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+}
+
+.formulario-contacto .btn {
+    width: 100%;
+}
+
+/* --- Sección Mapa (Iframe) --- */
+.seccion-mapa {
+    padding: 60px 0 0 0; /* Sin padding inferior */
+}
+
+.seccion-mapa h2 {
+    margin-bottom: 30px;
+}
+
+.seccion-mapa iframe {
+    /* Evita desbordamiento */
+    display: block;
+    width: 100%;
+    border: none;
+}
+
+/* --- REQUISITO: Footer con 3 secciones Flexbox --- */
+.footer {
+    background-color: var(--color-primario);
+    color: var(--color-fondo);
+    padding-top: 40px;
+    margin-top: 40px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Para que se ajuste en pantallas medianas */
+    gap: 30px;
+}
+
+.footer-col {
+    /* Cada columna tomará ~30% */
+    flex-basis: 30%;
+    min-width: 250px; /* Ancho mínimo antes de envolver */
+}
+
+.footer-col h3 {
+    color: var(--color-blanco);
+    margin-bottom: 15px;
+}
+
+.footer-col ul li {
+    margin-bottom: 8px;
+}
+
+.footer-col a {
+    color: var(--color-fondo);
+    transition: color 0.3s ease;
+}
+
+.footer-col a:hover {
+    color: var(--color-acento);
+}
+
+.footer-copyright {
+    text-align: center;
+    border-top: 1px solid #8a6c52;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+/* --- REQUISITOS: Media Queries (Responsividad) --- */
+
+/* Media Query específica para el Footer */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column; /* Apila las columnas verticalmente */
+        align-items: center; /* Centra las columnas */
+        text-align: center;
+    }
+
+    .footer-col {
+        flex-basis: 100%; /* Cada columna ocupa todo el ancho */
+    }
+
+    /* También ajustamos el header para móviles */
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+/* Media Query para tarjetas de producto en pantallas pequeñas */
+@media (max-width: 480px) {
+    .producto-card {
+        flex-basis: 100%; /* Una sola columna */
+    }
+    
+    .galeria-img-wrapper {
+        flex-basis: 100%; /* Una sola columna */
+    }
+
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+
+    /* Ajuste para el párrafo en móviles */
+    .hero p {
+        font-size: 1.1rem;
+        margin-bottom: 80px; /* Menos margen en móvil, pero aún considerable */
+    }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetería El Aroma</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Cafetería El Aroma</h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h2>Café del Centro para toda la ciudad</h2>
+            <p>Hecho con granos recién molidos de la mejor calidad.</p>
+            <a href="#productos" class="btn">Ver Productos</a>
+        </div>
+    </section>
+
+    <main>
+
+        <section id="productos" class="container seccion">
+            <h2>Nuestros Productos Estrella</h2>
+            
+            
+            <div class="productos-flex-container">
+                <div class="producto-card">
+                                        <h3>Espresso Clásico</h3>
+                    <p>Un shot intenso de café puro.</p>
+                    <span class="precio">$2.50</span>
+                </div>
+                <div class="producto-card">
+                                        <h3>Cappuccino Cremoso</h3>
+                    <p>Espresso, leche vaporizada y espuma.</p>
+                    <span class="precio">$3.50</span>
+                </div>
+                <div class="producto-card">
+                                        <h3>Cold Brew</h3>
+                    <p>Infusión lenta en frío para un sabor suave.</p>
+                    <span class="precio">$4.00</span>
+                </div>
+                <div class="producto-card">
+                                        <h3>Croissant de Chocolate</h3>
+                    <p>Hojaldre crujiente relleno de chocolate.</p>
+                    <span class="precio">$3.00</span>
+                </div>
+                <div class="producto-card">
+                                        <h3>Tarta de Manzana</h3>
+                    <p>Nuestra receta secreta de la casa.</p>
+                    <span class="precio">$4.50</span>
+                </div>
+                <div class="producto-card">
+                                        <h3>Tostada de Arroz con Palta y Huevo</h3>
+                    <p>Arroz integral, Palta fresca y Huevo revuelto.</p>
+                    <span class="precio">$5.00</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="container seccion">
+            <h2>Nuestra Galería</h2>
+            <p class="seccion-descripcion">Un vistazo a nuestro café y nuestro ambiente.</p>
+            
+            <div class="galeria-flex-container">
+                <div class="galeria-img-wrapper">
+                    <img src="img/gallery1.jpg" alt="Proceso de café desde grano hasta bebida">
+                </div>
+                <div class="galeria-img-wrapper">
+                    <img src="img/gallery2.jpg" alt="Taza de café con granos esparcidos">
+                </div>
+                <div class="galeria-img-wrapper">
+                    <img src="img/gallery3.jpg" alt="Máquina de espresso sirviendo un shot">
+                </div>
+                <div class="galeria-img-wrapper">
+                    <img src="img/gallery4.jpg" alt="Tres personas brindando con tazas de café">
+                </div>
+                <div class="galeria-img-wrapper">
+                    <img src="img/gallery5.jpg" alt="Barista sirviendo latte art en un vaso">
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="container seccion">
+            <h2>Contáctanos</h2>
+            <p class="seccion-descripcion">Queremos saber tu opinión</p>
+
+            <form action="https://formspree.io/f/mldpqrnv" method="POST" class="formulario-contacto">
+                <div class="form-grupo">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-grupo">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-grupo">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar Mensaje</button>
+            </form>
+        </section>
+
+        <section id="ubicacion" class="seccion-mapa">
+            <h2>Encuéntranos Aquí</h2>
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.016893892336!2d-58.38414532431792!3d-34.60373445749714!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccacf0f16d139%3A0x6b30a133d0133c94!2sObelisco!5e0!3m2!1ses-419!2sar!4v1698075308633!5m2!1ses-419!2sar" 
+                width="100%" 
+                height="450" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            
+            <div class="footer-col">
+                <h3>Sobre Nosotros</h3>
+                <p>Somos Cafetería El Aroma, amplia trayectoria en Buenos Aires sirviendo el mejor café de especialidad desde 1908.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Síguenos</h3>
+                <p>¡Conéctate en redes sociales!</p>
+                </div>
+        </div>
+        
+        <div class="footer-copyright">
+            <p>© 2025 Cafetería El Aroma. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
