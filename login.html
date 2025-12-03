@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Cafetería El Aroma</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS ESPECÍFICO PARA LA PÁGINA DE LOGIN */
+        body {
+            background-color: var(--color-fondo); 
+            font-family: var(--fuente-texto);
+            color: var(--color-texto);
+            margin: 0;
+            /* El body ya no centra el contenido; lo hará el <main> */
+            min-height: 100vh; /* Asegura que el footer esté abajo */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Contenedor principal para centrar el formulario entre header y footer */
+        main {
+            flex-grow: 1; /* Ocupa el espacio restante */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px; /* Espacio alrededor del formulario */
+        }
+
+        .login-card {
+            background: var(--color-blanco);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            font-family: var(--fuente-titulos);
+            color: var(--color-primario);
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+         
+        /* Estilo para el enlace de Olvidé Contraseña */
+        .forgot-password-link {
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password-link a {
+            color: var(--color-primario);
+            text-decoration: underline;
+        }
+
+        /* Estilo para el mensaje de Recuperación (Similar a éxito) */
+        .recovery-message {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid var(--color-acento);
+            border-radius: 8px;
+        }
+
+        /* Coincide con el formulario de contacto */
+        .form-grupo input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; 
+        }
+
+        /* ESTILOS PARA EL MENSAJE DE ÉXITO */
+        #success-message {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .success-icon {
+            font-size: 3.5rem;
+            color: #28a745; /* Verde para éxito */
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-volver {
+            background-color: var(--color-texto); 
+            color: var(--color-blanco);
+            padding: 8px 15px; 
+            margin-top: 20px;
+            font-size: 0.9rem;
+            width: auto;
+        }
+        
+        .btn-volver:hover {
+            background-color: #555;
+        }
+        
+        /* Estilo para el mensaje de error */
+        .error-message {
+            color: #cc0000;
+            background-color: #ffe5e5;
+            border: 1px solid #cc0000;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            display: none;
+            text-align: left; /* Alineamos a la izquierda para la lista */
+        }
+        
+        .error-message ul {
+            list-style: disc; /* Usamos puntos para la lista */
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Cafetería El Aroma</h1>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html#inicio">Inicio</a></li>
+                    <li><a href="index.html#productos">Productos</a></li>
+                    <li><a href="index.html#galeria">Galería</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                    <li><a href="login.html" target="_blank" class="nav-login">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <div class="login-card">
+            
+            <form id="loginForm" novalidate>
+                <h2>Login</h2>
+                
+                <div class="form-grupo">
+                    <label for="nombreCompleto">Nombre y Apellido</label>
+                    <input type="text" id="nombreCompleto" required placeholder="Juan Pérez">
+                </div>
+
+                <div class="form-grupo">
+                    <label for="usuario">Correo Electrónico</label>
+                    <input type="email" id="usuario" required placeholder="tu@email.com">
+                </div>
+
+                <div class="form-grupo">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" required placeholder="********">
+                </div>
+                
+                <div class="forgot-password-link">
+                    <a href="#" id="forgotPassLink">Olvidé mi contraseña</a>
+                </div>
+                <button type="submit" class="btn">Ingresar</button>
+                
+                <p id="errorMessage" class="error-message"></p> 
+            </form>
+
+            <div id="success-message" style="display: none;">
+                <div class="success-icon">✔</div>
+                <h3>¡Bienvenido!</h3>
+                <p>El formulario ha sido enviado exitosamente.</p>
+                
+                <button type="button" class="btn btn-volver" onclick="resetForm()">Volver al Login</button>
+            </div>
+
+            <div id="recovery-message" class="recovery-message" style="display: none;">
+                <h3>Recuperar Acceso</h3>
+                <p>Por favor, revisa tu correo electrónico. Hemos enviado instrucciones a tu email registrado para restablecer tu contraseña.</p>
+                <p>Si no lo encuentras, revisa la carpeta de Spam.</p>
+                <button type="button" class="btn btn-volver" onclick="resetForm()">Volver al Login</button>
+            </div>
+
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h3>Sobre Nosotros</h3>
+                <p>Somos Cafetería El Aroma, amplia trayectoria en Buenos Aires sirviendo el mejor café de especialidad desde 1908.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="index.html#inicio">Inicio</a></li>
+                    <li><a href="index.html#productos">Productos</a></li>
+                    <li><a href="index.html#galeria">Galería</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Síguenos</h3>
+                <p>¡Conéctate en redes sociales!</p>
+            </div>
+        </div>
+        
+        <div class="footer-copyright">
+            <p>© 2025 Cafetería El Aroma. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="login.js"></script> 
+</body>
+</html>
